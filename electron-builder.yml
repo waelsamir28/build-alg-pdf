@@ -1,0 +1,34 @@
+appId: com.algpdfstudio.desktop
+productName: ALG - PDF STUDIO
+copyright: "Copyright © 2026 م / وائل الجمال - ALG - PDF STUDIO"
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.png
+  - "!admin-keygen/**"
+  - "!.github/**"
+  - "!src/**"
+asar: true
+extraMetadata:
+  main: electron/main.cjs
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ALG - PDF STUDIO
+  artifactName: ALG-PDF-STUDIO-Setup-${version}.${ext}
+portable:
+  artifactName: ALG-PDF-STUDIO-Portable-${version}.${ext}

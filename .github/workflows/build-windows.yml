@@ -1,0 +1,45 @@
+name: Build Windows Desktop App (ALG - PDF STUDIO)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Ensure Electron desktop & hardware-id packages
+        run: npm install --save node-machine-id && npm install --save-dev electron electron-builder
+
+      - name: Build Vite frontend (100% offline bundle)
+        run: npm run build
+
+      - name: Package Windows Portable & Installer (.exe)
+        run: npx electron-builder --config electron-builder.yml --win nsis portable --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload Windows .exe Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALG-PDF-STUDIO-Windows-Executables
+          path: |
+            release/*.exe
+            release/*.blockmap
+          retention-days: 30
